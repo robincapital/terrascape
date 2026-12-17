@@ -15,9 +15,9 @@
       ]
     },
     {
-      title: "Commercial lobby interior",
-      blurb: "Lobby and lounge finish work for a commercial building: large-format marble flooring, wood-veneer wall paneling, integrated cove lighting and bronze-finish feature elements.",
-      facts: [["Sector", "Commercial"], ["Scope", "Interior renovation"], ["Location", "South Florida"]],
+      title: "Plaza at Brickell lobby remodel",
+      blurb: "Lobby remodel at Plaza at Brickell, built with June Cuadra Design: the elevator vestibule, reception and lounge, with large-format marble flooring, wood-veneer wall paneling, integrated cove lighting and bronze-finish feature elements.",
+      facts: [["Sector", "Commercial"], ["Scope", "Lobby remodel"], ["Design", "June Cuadra Design"], ["Location", "Brickell, Miami"]],
       imgs: [
         ["lobby-elevators.jpg", "Elevator lobby with wood-veneer paneling and marble floor", "big", ""],
         ["lobby-lounge.jpg", "Lounge seating area", "third", ""],

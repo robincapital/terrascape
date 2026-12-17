@@ -147,3 +147,7 @@ footer p{margin:0}
 .about .points{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:10px}
 .about .points li{padding-left:18px;border-left:3px solid var(--terra,#f0683a)}
 @media (max-width:860px){.about .wrap{grid-template-columns:1fr}}
+
+/* Hero without featured project photo */
+.hero .wrap{grid-template-columns:minmax(0,760px)}
+.hero{background:linear-gradient(100deg,rgba(6,44,52,.94) 0%,rgba(8,62,72,.80) 50%,rgba(11,74,85,.35) 100%),url("assets/img/hero-landscape.jpg") center/cover var(--green)}

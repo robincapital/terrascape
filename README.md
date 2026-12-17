@@ -1,20 +1,13 @@
 # Terra Scape Builders and Design website
 
-Static site for Terra Scape Builders and Design (construction, renovation and property services, South Florida). No build step: plain HTML, CSS and JavaScript, ready for GitHub Pages.
+Static site for Terra Scape Builders and Design LLC (construction, renovation and property services, South Florida). Plain HTML, CSS and JavaScript with no build step, served by GitHub Pages at https://terrascapebuilders.com.
 
-## Structure
-- `index.html` landing page, projects, partners, contact card and meeting request form
-- `styles.css`, `script.js` styles and the small amount of page logic (project gallery, partner list, form)
-- `assets/img/` project photos, `assets/logo/` logo options (SVG, text outlined)
-- `logos.html` logo review sheet (excluded from search via robots)
-- `robots.txt`, `sitemap.xml`, Open Graph/Twitter tags and schema.org `HomeAndConstructionBusiness` data for search
+- `index.html`, `styles.css`, `script.js`: the page (projects and partners are listed in `script.js`)
+- `assets/img/`: company project photos; stock images are listed in `assets/img/STOCK.md`
+- `assets/logo/r4/`: logo (two-tone wordmark) and TS monogram, SVG with text outlined
+- `assets/partners/`: partner logos, sources in `SOURCES.md`
+- `contact.vcf`: downloadable contact card
+- `CNAME`: custom domain for GitHub Pages
+- `tools/`: scripts that generated the logos from open-licensed fonts
 
-## Before launch
-1. Remove the preview banner block at the top of `index.html` and the logo switcher at the end of `script.js`.
-2. Replace every element with class `tbd` (phone, email, address, trade-partner note) with confirmed details, and update `contact.vcf`.
-3. Add partner logo files to `assets/partners/` and set their paths in `script.js` once permission is received.
-4. Add `email` and `address` (telephone is done) to the JSON-LD block in `index.html`.
-5. Hosting: enable GitHub Pages (Settings > Pages > Deploy from branch `main`, root). Pointing terrascapebuilders.com at GitHub Pages is a separate DNS step at GoDaddy, done only when approved.
-
-## Logos
-`tools/make_logos.py` regenerates all logo SVGs from open-licensed fonts (Hanken Grotesk, Fraunces, Archivo).
+Never describe the company as "licensed" anywhere on the site.

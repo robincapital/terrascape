@@ -107,7 +107,7 @@ ul.partners{list-style:none;padding:0;margin:40px 0 0;display:grid;grid-template
 .partners li{min-height:120px;display:grid;place-items:center;padding:20px;border-radius:8px;background:var(--stone);text-align:center;opacity:.85;transition:opacity .2s}
 .partners li:hover{opacity:1}
 .partners li img{max-width:100%;object-fit:contain}
-.partners li.word{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:20px;line-height:1.2;color:var(--ink)}
+.partners li.word{font-family:"Hanken Grotesk",system-ui,sans-serif;font-weight:600;font-size:16px;line-height:1.3;color:var(--muted)}
 .tm{font-size:13px;color:var(--muted);margin-top:16px}
 @media (prefers-reduced-motion:reduce){.partners li{transition:none}}
 

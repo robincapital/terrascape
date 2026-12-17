@@ -15,9 +15,10 @@
       ]
     },
     {
-      title: "Landscape planting beds",
-      blurb: "New planting beds around mature banyan trees and along walkways: bed preparation, dense groundcover planting and fresh mulch, finished with clean edges against the hardscape.",
-      facts: [["Sector", "Commercial"], ["Scope", "Landscape installation"], ["Location", "South Florida"]],
+      id: "um-landscaping",
+      title: "University of Miami landscaping",
+      blurb: "Landscaping for the University of Miami. New planting beds around mature banyan trees and along campus walkways: bed preparation, dense groundcover planting and fresh mulch, finished with clean edges against the hardscape.",
+      facts: [["Client", "University of Miami"], ["Sector", "Institutional"], ["Scope", "Landscape installation"], ["Location", "Miami"]],
       imgs: [
         ["landscape-banyan-walkway.jpg", "New groundcover bed around banyan trees beside a walkway", "half tall", "After"],
         ["landscape-banyan-bed.jpg", "Planted and mulched bed under a mature banyan by the water", "half tall", "After"],
@@ -38,7 +39,7 @@
     }
   ];
   $("projList").innerHTML = projects.map(p => `
-    <article class="proj">
+    <article class="proj"${p.id ? ` id="${p.id}"` : ""}>
       <div>
         <h3 style="font-size:clamp(24px,2.4vw,30px)">${p.title}</h3>
         <p>${p.blurb}</p>
@@ -60,9 +61,12 @@
     ["June Cuadra Design", "june-cuadra-design.png", 64],
     ["Innovative Surfaces", null]
   ];
-  $("partnerList").innerHTML = partners.map(([n, f, h]) => f
-    ? `<li><img src="assets/partners/${f}" alt="${n}" style="height:${h}px;width:auto" loading="lazy"></li>`
-    : `<li class="word">${n}</li>`).join("");
+  const partnerLinks = {"University of Miami": "#um-landscaping"};
+  $("partnerList").innerHTML = partners.map(([n, f, h]) => {
+    const inner = f ? `<img src="assets/partners/${f}" alt="${n}" style="height:${h}px;width:auto" loading="lazy">` : n;
+    const body = partnerLinks[n] ? `<a href="${partnerLinks[n]}" title="See our work for ${n}">${inner}</a>` : inner;
+    return `<li${f ? "" : ' class="word"'}>${body}</li>`;
+  }).join("");
 
   // Lightbox
   const lb = $("lb");

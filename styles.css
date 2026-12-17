@@ -84,6 +84,7 @@ nav.main a:not(.btn):hover{color:var(--terra)}
 .gallery .big{grid-column:span 6}
 .gallery .third{grid-column:span 2}
 .gallery .half{grid-column:span 3}
+.gallery .tall img{aspect-ratio:3/4}
 .gallery .tag{position:absolute;left:10px;top:10px;background:var(--terra);color:#fff;font-size:13px;padding:3px 10px;border-radius:999px}
 @media (max-width:860px){.proj{grid-template-columns:1fr}.gallery .third{grid-column:span 3}}
 @media (prefers-reduced-motion:reduce){.gallery img,.services article{transition:none}}

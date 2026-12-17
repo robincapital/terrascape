@@ -15,6 +15,17 @@
       ]
     },
     {
+      title: "Landscape planting beds",
+      blurb: "New planting beds around mature banyan trees and along walkways: bed preparation, dense groundcover planting and fresh mulch, finished with clean edges against the hardscape.",
+      facts: [["Sector", "Commercial"], ["Scope", "Landscape installation"], ["Location", "South Florida"]],
+      imgs: [
+        ["landscape-banyan-walkway.jpg", "New groundcover bed around banyan trees beside a walkway", "half tall", "After"],
+        ["landscape-banyan-bed.jpg", "Planted and mulched bed under a mature banyan by the water", "half tall", "After"],
+        ["landscape-shade-bed.jpg", "Shade planting bed along a curved walkway", "half tall", "After"],
+        ["landscape-walkway-edge.jpg", "Groundcover and monstera bed edged along a paved path", "half tall", "After"]
+      ]
+    },
+    {
       title: "The Plaza on Brickell lobby remodel",
       blurb: "Lobby remodel at The Plaza on Brickell, with June Cuadra Design: the elevator vestibule, reception and lounge, with large-format marble flooring, wood-veneer wall paneling, integrated cove lighting and bronze-finish feature elements.",
       facts: [["Sector", "Commercial"], ["Scope", "Lobby remodel"], ["Design", "June Cuadra Design"], ["Location", "Brickell, Miami"]],

@@ -44,8 +44,10 @@
     ["University of Miami", "university-of-miami.png", 26],
     ["Riviera Country Club", "riviera-country-club.png", 72],
     ["Fairchild Tropical Botanic Garden", "fairchild-tropical-botanic-garden.png", 46],
-    ["Airbus", "airbus.png", 28],
-    ["Everwood USA", null], ["June Cuadra Design", null], ["Innovative Surfaces", null]
+    ["Airbus", "airbus.png", 30],
+    ["Everwood USA", "everwood-usa.png", 34],
+    ["June Cuadra Design", "june-cuadra-design.png", 64],
+    ["Innovative Surfaces", null]
   ];
   $("partnerList").innerHTML = partners.map(([n, f, h]) => f
     ? `<li><img src="assets/partners/${f}" alt="${n}" style="height:${h}px;width:auto" loading="lazy"></li>`

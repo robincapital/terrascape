@@ -81,11 +81,4 @@
 
   $("yr").textContent = new Date().getFullYear();
 
-  // Preview-only logo switcher (remove with the preview banner)
-  const pick = $("logoPick");
-  if (pick) pick.addEventListener("change", () => {
-    const k = pick.value;
-    document.querySelectorAll(".logo-light").forEach(i => i.src = `assets/logo/r4/wm-${k}-light.svg`);
-    document.querySelectorAll(".logo-reverse").forEach(i => i.src = `assets/logo/r4/wm-${k}-reverse.svg`);
-  });
 }

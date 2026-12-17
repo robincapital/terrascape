@@ -85,7 +85,7 @@
   const pick = $("logoPick");
   if (pick) pick.addEventListener("change", () => {
     const k = pick.value;
-    document.querySelectorAll(".logo-light").forEach(i => i.src = `assets/logo/r3/aerial-${k}-light.svg`);
-    document.querySelectorAll(".logo-reverse").forEach(i => i.src = `assets/logo/r3/aerial-${k}-reverse.svg`);
+    document.querySelectorAll(".logo-light").forEach(i => i.src = `assets/logo/r4/wm-${k}-light.svg`);
+    document.querySelectorAll(".logo-reverse").forEach(i => i.src = `assets/logo/r4/wm-${k}-reverse.svg`);
   });
 }

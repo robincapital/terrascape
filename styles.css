@@ -137,3 +137,13 @@ footer{background:var(--ink);color:#c5ccc8;font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;padding-block:40px}
 footer img{height:40px;width:auto}
 footer p{margin:0}
+
+/* About intro */
+.about{padding-block:clamp(56px,7vw,96px);background:var(--stone,#eef7f7)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.about .eyebrow{text-transform:uppercase;letter-spacing:.14em;font-weight:700;font-size:13px;color:var(--terra,#f0683a);margin:0 0 10px}
+.about h2{margin:0}
+.about p{font-size:18px;line-height:1.6}
+.about .points{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:10px}
+.about .points li{padding-left:18px;border-left:3px solid var(--terra,#f0683a)}
+@media (max-width:860px){.about .wrap{grid-template-columns:1fr}}

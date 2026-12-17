@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TerraScape logos, round 3</title>
+<meta name="claude:search" content="Third round of logo concepts for TerraScape Builders, a South Florida construction and property services company. An aerial mark of a tile roof, pool and palm, shown in three typefaces and without its circle, each shown on white, reversed, as an icon, on a truck door and on a hard hat.">
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.opt{padding-block:clamp(40px,6vw,72px);border-top:1px solid var(--line)}
+.opt h2{font-size:clamp(26px,3vw,36px)}
+.idea{font-size:18px;max-width:62ch}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:20px}
+.tile{border-radius:8px;padding:clamp(20px,4vw,40px);display:grid;place-items:center;min-height:190px}
+.tile img{width:100%;max-width:440px;height:auto;max-height:150px;object-fit:contain}
+.light{background:#fff;border:1px solid var(--line)}.dark{background:var(--green)}
+.uses{display:grid;grid-template-columns:auto minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:center;margin-top:16px}
+.icons{display:flex;gap:18px;align-items:flex-end}
+.truck{background:linear-gradient(180deg,#fdfdfd,#e9eef0);border:2px solid #c9d3d6;border-radius:14px 40px 14px 14px;aspect-ratio:2.2/1;display:grid;place-items:center;padding:8%;position:relative}
+.truck::after{content:"";position:absolute;left:8%;right:8%;bottom:10%;height:2px;background:#c9d3d6}
+.truck img{width:80%;height:auto;max-height:70%;object-fit:contain}
+.hat{position:relative;max-width:220px}
+.hat svg{width:100%;height:auto;display:block}
+.hat img{position:absolute;left:50%;top:38%;width:24%;transform:translate(-50%,-50%)}
+@media (max-width:760px){.row,.uses{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap" style="display:block;padding-block:clamp(36px,5vw,64px)">
+  <h1>TerraScape logos, round 3</h1>
+  <p class="lede">The aerial idea, simplified: an L-shaped clay tile roof seen from above, a curved pool and a palm, like the drone shots of your work. The walkway is gone and the shapes are softer. Same mark, three typefaces, plus a version without the circle.</p>
+  <p><a href="logos-r2.html" style="color:#fff">Round 2</a> · <a href="logos.html" style="color:#fff">Round 1 and partner logos</a> · <a href="index.html" style="color:#fff">Site preview</a></p>
+</div></header>
+<main class="wrap" id="opts"></main>
+<script>
+{
+  const hat = '<svg viewBox="0 0 220 150" aria-hidden="true"><path d="M30 112 C30 52 70 22 110 22 S190 52 190 112 Z" fill="#f6f6f4" stroke="#c9d3d6" stroke-width="2"/><path d="M104 22 h12 v90 h-12z" fill="#e6e9ea"/><path d="M8 112 H212 a6 6 0 0 1 0 12 H8 a6 6 0 0 1 0-12z" fill="#eceeee" stroke="#c9d3d6" stroke-width="2"/></svg>';
+  const opts = [
+    ["circle-outfit", "A. Circle, Outfit", "Rounded geometric type. Friendly and modern; pairs with the soft shapes in the mark.", "circle"],
+    ["circle-fraunces", "B. Circle, Fraunces", "A soft serif. Reads more upscale and established, suited to clubs, institutions and high-end homes.", "circle"],
+    ["circle-archivo", "C. Circle, Archivo Expanded", "Wide, sturdy type. Reads most like a builder on signage and trucks.", "circle"],
+    ["open-outfit", "D. No circle, Outfit", "The mark on its own, with no container. Lighter and more open; works well printed small.", "open"]
+  ];
+  document.getElementById("opts").innerHTML = opts.map(([k, name, idea, ic]) => `
+    <section class="opt">
+      <h2>${name}</h2><p class="idea">${idea}</p>
+      <div class="row">
+        <div class="tile light"><img src="assets/logo/r3/aerial-${k}-light.svg" alt="${name}, on white"></div>
+        <div class="tile dark"><img src="assets/logo/r3/aerial-${k}-reverse.svg" alt="${name}, reversed"></div>
+      </div>
+      <div class="uses">
+        <div class="icons">
+          <img src="assets/logo/r3/aerial-${ic}-icon.svg" width="88" alt="Icon, large">
+          <img src="assets/logo/r3/aerial-${ic}-icon.svg" width="44" alt="Icon, medium">
+          <img src="assets/logo/r3/aerial-${ic}-icon.svg" width="22" alt="Icon, favicon size">
+        </div>
+        <div class="truck"><img src="assets/logo/r3/aerial-${k}-light.svg" alt="${name} on a truck door"></div>
+        <div class="hat">${hat}<img src="assets/logo/r3/aerial-${ic}-icon.svg" alt="${name} icon on a hard hat"></div>
+      </div>
+    </section>`).join("");
+}
+</script>
+</body>
+</html>

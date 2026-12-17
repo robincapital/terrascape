@@ -1,0 +1,86 @@
+{
+  const $ = id => document.getElementById(id);
+
+  const projects = [
+    {
+      title: "Clay tile roof replacement",
+      blurb: "Re-roof of a multi-wing private estate. New peel-and-stick underlayment over the entire deck, clay barrel tile loaded and set course by course, with landscaping and pool courtyard protected throughout.",
+      facts: [["Sector", "Residential"], ["Scope", "Roof replacement"], ["Location", "South Florida"]],
+      imgs: [
+        ["roof-complete-aerial.jpg", "Completed roof, aerial", "big", "After"],
+        ["roof-underlayment-aerial.jpg", "Underlayment installed and tile loaded, aerial", "half", "In progress"],
+        ["roof-tile-staging.jpg", "Clay tile staged on new underlayment", "half", "In progress"],
+        ["roof-complete-portico.jpg", "Finished tile over the entry portico", "half", "After"],
+        ["roof-complete-estate.jpg", "Finished roof over the garage wing and courtyard", "half", "After"]
+      ]
+    },
+    {
+      title: "Commercial lobby interior",
+      blurb: "Lobby and lounge finish work for a commercial building: large-format marble flooring, wood-veneer wall paneling, integrated cove lighting and bronze-finish feature elements.",
+      facts: [["Sector", "Commercial"], ["Scope", "Interior renovation"], ["Location", "South Florida"]],
+      imgs: [
+        ["lobby-elevators.jpg", "Elevator lobby with wood-veneer paneling and marble floor", "big", ""],
+        ["lobby-lounge.jpg", "Lounge seating area", "third", ""],
+        ["lobby-reception.jpg", "Reception desk with bronze feature wall", "third", ""],
+        ["lobby-seating.jpg", "Seating area with full-height glazing", "third", ""]
+      ]
+    }
+  ];
+  $("projList").innerHTML = projects.map(p => `
+    <article class="proj">
+      <div>
+        <h3 style="font-size:clamp(24px,2.4vw,30px)">${p.title}</h3>
+        <p>${p.blurb}</p>
+        <dl>${p.facts.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>
+      </div>
+      <div class="gallery">${p.imgs.map(([f, alt, size, tag]) =>
+        `<button type="button" class="${size}" data-src="assets/img/${f}" data-cap="${alt}" aria-label="Enlarge: ${alt}">
+          <img src="assets/img/${f}" alt="${alt}" loading="lazy">${tag ? `<span class="tag">${tag}</span>` : ""}</button>`).join("")}
+      </div>
+    </article>`).join("");
+
+  // Partner logos: replace each null with "assets/partners/<file>.svg" once the logo file and permission are received.
+  const partners = [
+    ["University of Miami", null], ["Riviera Country Club", null], ["Fairchild Tropical Botanic Garden", null],
+    ["Airbus", null], ["Everwood USA", null], ["June Cuadra Design", null], ["Innovative Surfaces", null]
+  ];
+  $("partnerList").innerHTML = partners.map(([n, logo]) => logo
+    ? `<li><img src="${logo}" alt="${n}"></li>`
+    : `<li><div><b>${n}</b><span>Logo pending approval</span></div></li>`).join("");
+
+  // Lightbox
+  const lb = $("lb");
+  document.addEventListener("click", e => {
+    const b = e.target.closest(".gallery button");
+    if (!b) return;
+    $("lbImg").src = b.dataset.src; $("lbImg").alt = b.dataset.cap; $("lbCap").textContent = b.dataset.cap;
+    if (lb.showModal) lb.showModal();
+  });
+  $("lbClose").addEventListener("click", () => lb.close());
+  lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
+
+  // Request form: opens the visitor's email app with the details filled in.
+  // Swap for a form service (e.g. Formspree) once the business email is confirmed.
+  const TO = $("cEmail").textContent.trim();
+  $("request").addEventListener("submit", e => {
+    e.preventDefault();
+    const f = e.target;
+    if (!$("fName").value.trim() || !$("fEmail").value.trim()) { (!$("fName").value.trim() ? $("fName") : $("fEmail")).focus(); return; }
+    const body = [["Name", "fName"], ["Organization", "fOrg"], ["Email", "fEmail"], ["Phone", "fPhone"], ["Client type", "fType"], ["Service", "fSvc"], ["Property and scope", "fMsg"]]
+      .map(([k, id]) => `${k}: ${$(id).value}`).join("\n");
+    location.href = `mailto:${TO}?subject=${encodeURIComponent("Meeting request: " + $("fSvc").value)}&body=${encodeURIComponent(body)}`;
+    let s = $("sent");
+    if (!s) { s = document.createElement("p"); s.id = "sent"; f.appendChild(s); }
+    s.textContent = `Your email app should open with this request addressed to ${TO}. If it doesn't, email us there directly.`;
+  });
+
+  $("yr").textContent = new Date().getFullYear();
+
+  // Preview-only logo switcher (remove with the preview banner)
+  const pick = $("logoPick");
+  if (pick) pick.addEventListener("change", () => {
+    const k = pick.value;
+    document.querySelectorAll(".logo-light").forEach(i => i.src = `assets/logo/terrascape-${k}-light.svg`);
+    document.querySelectorAll(".logo-reverse").forEach(i => i.src = `assets/logo/terrascape-${k}-reverse.svg`);
+  });
+}

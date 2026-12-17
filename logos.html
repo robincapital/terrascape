@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terrascape logo options</title>
+<meta name="claude:search" content="Review sheet of four logo options for Terrascape, a South Florida general contractor. Each option is shown on white, reversed on deep green, as an app-size icon and on a business card. Options are Roofline, Horizon, Civic shield and Barrel tile.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.opt{padding-block:clamp(40px,6vw,80px);border-top:1px solid var(--line)}
+.opt h2{font-size:clamp(26px,3vw,36px)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:24px}
+.tile{border-radius:8px;padding:clamp(24px,4vw,48px);display:grid;place-items:center;min-height:200px}
+.tile img{width:100%;max-width:460px;height:auto}
+.light{background:#fff;border:1px solid var(--line)}
+.dark{background:var(--green)}
+.icons{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end;margin-top:16px}
+.icons img{height:auto}
+.bcard{aspect-ratio:3.5/2;width:min(100%,380px);background:linear-gradient(150deg,#0e6170,#062c34);border-radius:8px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 18px 36px rgba(0,0,0,.18)}
+.bcard img{width:70%;height:auto}
+.bcard p{color:#cfe0d8;font-size:14px;margin:0;line-height:1.5}
+.uses{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px;align-items:center}
+@media (max-width:760px){.row,.uses{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap" style="display:block;padding-block:clamp(40px,6vw,72px)">
+  <h1>Terrascape logo options</h1>
+  <p class="lede">Four directions, each drawn as true vector artwork with the lettering converted to outlines, so it prints the same everywhere. Palette across all four: deep lagoon teal, sunset coral and brass, pulled from the pools, clay tile and lobby finishes in the project photos. Pick one (or mix parts) and we'll refine it and produce the final file set.</p>
+  <p><a href="index.html" style="color:#fff">Back to the site preview</a></p>
+</div></header>
+<main class="wrap" id="opts"></main>
+<script>
+{
+  const opts = [
+    ["a-roofline", "A. Roofline", "A roof peak that doubles as the T of Terrascape, sitting on a coral ground line. Square, solid and easy to read on a truck door, a hard hat or a phone screen. The most versatile of the four."],
+    ["b-horizon", "B. Horizon", "Roof, sun and rolling ground in one badge: building, renovation and landscaping together. Lowercase wordmark feels approachable and suits residential and hospitality clients."],
+    ["c-civic", "C. Civic shield", "A crest with a serif wordmark and a brass rule. Reads as established and institutional, which suits universities, clubs and municipal procurement. Formal and less playful."],
+    ["d-tile", "D. Barrel tile", "Courses of clay barrel tile stacked into a gable, with the cap tile in coral. A strong, specific nod to South Florida roofing with a heavy industrial wordmark."]
+  ];
+  document.getElementById("opts").innerHTML = opts.map(([k, name, why]) => `
+    <section class="opt">
+      <h2>${name}</h2><p class="lede">${why}</p>
+      <div class="row">
+        <div class="tile light"><img src="assets/logo/terrascape-${k}-light.svg" alt="${name} on white"></div>
+        <div class="tile dark"><img src="assets/logo/terrascape-${k}-reverse.svg" alt="${name} reversed on green"></div>
+      </div>
+      <div class="uses">
+        <div class="icons">
+          <img src="assets/logo/terrascape-${k}-icon.svg" width="96" alt="Icon, large">
+          <img src="assets/logo/terrascape-${k}-icon.svg" width="48" alt="Icon, medium">
+          <img src="assets/logo/terrascape-${k}-icon.svg" width="24" alt="Icon, favicon size">
+        </div>
+        <div class="bcard"><img src="assets/logo/terrascape-${k}-reverse.svg" alt="">
+          <p>Licensed general contractor<br>South Florida</p></div>
+      </div>
+    </section>`).join("");
+}
+</script>
+</body>
+</html>

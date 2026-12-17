@@ -34,11 +34,11 @@ p{margin:0 0 1em;max-width:68ch}
 /* header */
 header.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
-header.top img{height:44px;width:auto}
+header.top img{height:56px;width:auto}
 nav.main{display:flex;gap:22px;align-items:center;font-weight:600;font-size:16px}
 nav.main a{text-decoration:none}
 nav.main a:not(.btn):hover{color:var(--terra)}
-@media (max-width:860px){nav.main a:not(.btn){display:none}header.top img{height:36px}}
+@media (max-width:860px){nav.main a:not(.btn){display:none}header.top img{height:46px}}
 
 /* hero */
 .hero{position:relative;color:#fff;overflow:hidden;background:linear-gradient(100deg,rgba(6,44,52,.96) 0%,rgba(8,62,72,.88) 42%,rgba(11,74,85,.25) 100%),url("assets/img/roof-complete-aerial.jpg") center/cover var(--green)}

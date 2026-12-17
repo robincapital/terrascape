@@ -1,6 +1,6 @@
-# TerraScape Builders website
+# Terra Scape Builders and Design website
 
-Static site for TerraScape Builders (construction, renovation and property services, South Florida). No build step: plain HTML, CSS and JavaScript, ready for GitHub Pages.
+Static site for Terra Scape Builders and Design (construction, renovation and property services, South Florida). No build step: plain HTML, CSS and JavaScript, ready for GitHub Pages.
 
 ## Structure
 - `index.html` landing page, projects, partners, contact card and meeting request form

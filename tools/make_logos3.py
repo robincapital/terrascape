@@ -42,15 +42,15 @@ def mark(variant, mode="light"):
 O6 = L.font("Outfit%5Bwght%5D.ttf", wght=600)
 A7 = L.font(L.ARCHIVO, wght=700, wdth=125)
 F6 = L.font(L.FRAUNCES, wght=600, opsz=72, SOFT=100, WONK=0)
-fonts = {"outfit": (O6, 56, 0, 10), "archivo": (A7, 40, 2, 9), "fraunces": (F6, 56, 0, 9)}
+fonts = {"outfit": (O6, 56, 0, 4), "archivo": (A7, 36, 2, 5), "fraunces": (F6, 56, 0, 4)}
 combos = [("circle", "outfit"), ("circle", "fraunces"), ("circle", "archivo"), ("open", "outfit")]
 for v, fk in combos:
     f, size, tr, subtr = fonts[fk]
     for mode, fg, sub in (("light", T, C), ("reverse", "#ffffff", "#9fe3ea")):
         x0 = 146
-        w1, wt = L.text(f, "TerraScape", size, x0, 70, track=tr)
-        w2, _ = L.text(H6, "BUILDERS", 14, x0 + 3, 100, track=subtr)
-        save(f"aerial-{v}-{fk}-{mode}.svg", svg(x0 + wt + 8, 122, mark(v, mode) + f'<path d="{w1}" fill="{fg}"/><path d="{w2}" fill="{sub}"/>', f"TerraScape Builders, aerial {v}, {fk}"))
+        w1, wt = L.text(f, "Terra Scape", size, x0, 70, track=tr)
+        w2, wt2 = L.text(H6, "BUILDERS AND DESIGN", 14, x0 + 3, 100, track=subtr)
+        save(f"aerial-{v}-{fk}-{mode}.svg", svg(x0 + max(wt, wt2 + 3) + 8, 122, mark(v, mode) + f'<path d="{w1}" fill="{fg}"/><path d="{w2}" fill="{sub}"/>', f"Terra Scape Builders and Design, aerial {v}, {fk}"))
 for v in ("circle", "open"):
-    save(f"aerial-{v}-icon.svg", svg(120, 122, mark(v), "TerraScape Builders icon"))
+    save(f"aerial-{v}-icon.svg", svg(120, 122, mark(v), "Terra Scape Builders and Design icon"))
 print("ok")

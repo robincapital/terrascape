@@ -102,7 +102,7 @@ def c_icon(c, mode):
             f'<path d="M28 36 L50 22 L72 36" fill="none" stroke="{TERRA}" stroke-width="6" stroke-linejoin="miter"/>'
             f'<path d="{d_cm}" fill="{fg}"/>')
 d_c, wc = text(F6, "Terrascape", 54, 124, 62, track=0.5)
-d_cs, wcs = text(H6, "LICENSED GENERAL CONTRACTOR  ·  SOUTH FLORIDA", 12.5, 126, 101, track=2.2)
+d_cs, wcs = text(H6, "CONSTRUCTION  ·  RENOVATION  ·  SOUTH FLORIDA", 12.5, 126, 101, track=2.2)
 wC = max(wc, wcs)
 variants("c-civic", c_icon,
          lambda c: f'<path d="{d_c}" fill="{c["main"]}"/><rect x="126" y="76" width="{wC:.0f}" height="2" fill="{BRONZE}"/>',
@@ -120,7 +120,7 @@ def d_icon(c, mode):
     out += [arch(60, 52, 19, TERRA)]
     return "".join(out)
 d_d, wd = text(A8, "TERRASCAPE", 52, 138, 72, track=1)
-d_ds, wds = text(A5, "Licensed GC  ·  Residential  ·  Commercial  ·  Municipal", 14.5, 140, 102, track=0.4)
+d_ds, wds = text(A5, "Residential  ·  Commercial  ·  Municipal", 14.5, 140, 102, track=0.4)
 variants("d-tile", d_icon,
          lambda c: f'<path d="{d_d}" fill="{c["main"]}"/>',
          lambda c: f'<path d="{d_ds}" fill="{c["sub"] if c["sub"]!=TERRA else INK}"/>',

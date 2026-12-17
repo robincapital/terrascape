@@ -39,14 +39,17 @@
       </div>
     </article>`).join("");
 
-  // Partner logos: replace each null with "assets/partners/<file>.svg" once the logo file and permission are received.
+  // Partner logos (monochrome). Sources in assets/partners/SOURCES.md. [name, file or null, display height px]
   const partners = [
-    ["University of Miami", null], ["Riviera Country Club", null], ["Fairchild Tropical Botanic Garden", null],
-    ["Airbus", null], ["Everwood USA", null], ["June Cuadra Design", null], ["Innovative Surfaces", null]
+    ["University of Miami", "university-of-miami.png", 26],
+    ["Riviera Country Club", "riviera-country-club.png", 72],
+    ["Fairchild Tropical Botanic Garden", "fairchild-tropical-botanic-garden.png", 46],
+    ["Airbus", "airbus.png", 28],
+    ["Everwood USA", null], ["June Cuadra Design", null], ["Innovative Surfaces", null]
   ];
-  $("partnerList").innerHTML = partners.map(([n, logo]) => logo
-    ? `<li><img src="${logo}" alt="${n}"></li>`
-    : `<li><div><b>${n}</b><span>Logo pending approval</span></div></li>`).join("");
+  $("partnerList").innerHTML = partners.map(([n, f, h]) => f
+    ? `<li><img src="assets/partners/${f}" alt="${n}" style="height:${h}px;width:auto" loading="lazy"></li>`
+    : `<li class="word">${n}</li>`).join("");
 
   // Lightbox
   const lb = $("lb");

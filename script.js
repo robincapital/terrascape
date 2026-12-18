@@ -17,8 +17,8 @@
     {
       id: "um-landscaping",
       title: "University of Miami landscaping",
-      blurb: "Landscaping for the University of Miami. New planting beds around mature banyan trees and along campus walkways: bed preparation, dense groundcover planting and fresh mulch, finished with clean edges against the hardscape.",
-      facts: [["Client", "University of Miami"], ["Sector", "Institutional"], ["Scope", "Landscape installation"], ["Location", "Miami"]],
+      blurb: "Landscaping on the University of Miami campus in Coral Gables. New planting beds around mature banyan trees and along campus walkways: bed preparation, dense groundcover planting and fresh mulch, finished with clean edges against the hardscape.",
+      facts: [["Client", "University of Miami"], ["Sector", "Institutional"], ["Scope", "Landscape installation"], ["Location", "Coral Gables"]],
       imgs: [
         ["landscape-banyan-walkway.jpg", "New groundcover bed around banyan trees beside a walkway", "half tall", "After"],
         ["landscape-banyan-bed.jpg", "Planted and mulched bed under a mature banyan by the water", "half tall", "After"],

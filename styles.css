@@ -39,6 +39,7 @@ nav.main{display:flex;gap:22px;align-items:center;font-weight:600;font-size:16px
 nav.main a{text-decoration:none}
 nav.main a:not(.btn):hover{color:var(--terra)}
 @media (max-width:860px){nav.main a:not(.btn){display:none}header.top img{height:46px}}
+@media (max-width:480px){header.top .btn{min-height:40px;padding:0 14px;font-size:15px;white-space:nowrap}header.top img{height:38px}}
 
 /* hero */
 .hero{position:relative;color:#fff;overflow:hidden;background:linear-gradient(100deg,rgba(6,44,52,.96) 0%,rgba(8,62,72,.88) 42%,rgba(11,74,85,.25) 100%),url("assets/img/roof-complete-aerial.jpg") center/cover var(--green)}

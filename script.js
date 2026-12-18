@@ -79,19 +79,34 @@
   $("lbClose").addEventListener("click", () => lb.close());
   lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
 
-  // Request form: opens the visitor's email app with the details filled in.
-  // Swap for a form service (e.g. Formspree) once the business email is confirmed.
+  // Request form: posts to FormSubmit (formsubmit.co), which emails the request to TO.
+  // If the service fails, falls back to opening the visitor's email app.
   const TO = $("cEmail").textContent.trim();
-  $("request").addEventListener("submit", e => {
+  const fields = [["Name", "fName"], ["Organization", "fOrg"], ["Email", "fEmail"], ["Phone", "fPhone"], ["Client type", "fType"], ["Service", "fSvc"], ["Property and scope", "fMsg"]];
+  $("request").addEventListener("submit", async e => {
     e.preventDefault();
-    const f = e.target;
+    const f = e.target, btn = f.querySelector("button[type=submit],button:not([type])");
     if (!$("fName").value.trim() || !$("fEmail").value.trim()) { (!$("fName").value.trim() ? $("fName") : $("fEmail")).focus(); return; }
-    const body = [["Name", "fName"], ["Organization", "fOrg"], ["Email", "fEmail"], ["Phone", "fPhone"], ["Client type", "fType"], ["Service", "fSvc"], ["Property and scope", "fMsg"]]
-      .map(([k, id]) => `${k}: ${$(id).value}`).join("\n");
-    location.href = `mailto:${TO}?subject=${encodeURIComponent("Meeting request: " + $("fSvc").value)}&body=${encodeURIComponent(body)}`;
+    if (f.querySelector("[name=_honey]").value) return;
     let s = $("sent");
-    if (!s) { s = document.createElement("p"); s.id = "sent"; f.appendChild(s); }
-    s.textContent = `Your email app should open with this request addressed to ${TO}. If it doesn't, email us there directly.`;
+    if (!s) { s = document.createElement("p"); s.id = "sent"; s.setAttribute("role", "status"); f.appendChild(s); }
+    const subject = "Meeting request: " + $("fSvc").value;
+    const data = Object.fromEntries(fields.map(([k, id]) => [k, $(id).value]));
+    Object.assign(data, { _subject: subject, _replyto: $("fEmail").value, _template: "table", _captcha: "false" });
+    if (btn) { btn.disabled = true; btn.dataset.t = btn.textContent; btn.textContent = "Sending..."; }
+    try {
+      const r = await fetch(`https://formsubmit.co/ajax/${TO}`, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || String(j.success) !== "true") throw new Error(j.message || r.status);
+      f.reset();
+      s.textContent = "Thank you. Your request was sent, and we will reply within one business day to set up a meeting.";
+    } catch (err) {
+      const body = fields.map(([k, id]) => `${k}: ${$(id).value}`).join("\n");
+      location.href = `mailto:${TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      s.innerHTML = `We couldn't send that automatically, so your email app should open with the request filled in. If it doesn't, email <a href="mailto:${TO}">${TO}</a> or call <a href="tel:+13054650909">(305) 465-0909</a>.`;
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = btn.dataset.t; }
+    }
   });
 
   $("yr").textContent = new Date().getFullYear();
